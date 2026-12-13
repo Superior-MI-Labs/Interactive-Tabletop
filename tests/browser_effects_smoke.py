@@ -76,7 +76,14 @@ with sync_playwright() as p:
  assert page.locator('.buff-token .status-info').count()==1
  info=page.locator('.buff-token .status-info').first
  snapshot=page.evaluate('JSON.stringify(character)')
- info.evaluate('(el)=>el.click()')
+ # Keyboard activation exercises the native button without a synthetic
+ # click's zero coordinates being mistaken for a recently released die.
+ info.focus()
+ page.keyboard.press('Enter')
+ assert page.locator('#hud-tooltip.is-pinned').is_visible()
+ # Simulate the meter's ResizeObserver recalculating capacity after layout.
+ # The pinned effect is unrelated to the replaced heart controls.
+ page.evaluate("""()=>{const meter=document.querySelector('.hearts');meter.dataset.capacity='-1';updateHeartMeter(meter);}""")
  assert page.locator('#hud-tooltip.is-pinned').is_visible()
  assert 'Roll bonus: 1d4' in page.locator('#hud-tooltip').inner_text()
  assert 'Remaining charges: 1' in page.locator('#hud-tooltip').inner_text()

@@ -308,7 +308,9 @@ function updateHeartMeter(meter){
  if(!character||!meter.clientWidth)return;
  const hp=character.hp,max=Math.max(0,Math.floor(num(hp.max))),perHeart=heartCapacity(hp,meter.clientWidth);
  if(Number(meter.dataset.capacity)===perHeart)return;
- hideHudTip();
+ // Replacing heart buttons invalidates only a tooltip anchored to this meter.
+ // A resize must not dismiss a pinned effect or other independent HUD detail.
+ if(tipAnchor&&meter.contains(tipAnchor))hideHudTip();
  meter.dataset.capacity=perHeart;
  meter.setAttribute('aria-label','Health: '+hp.current+' of '+max+', up to '+perHeart+' HP per heart. Select a heart value for precise HP.');
  meter.innerHTML=Array.from({length:Math.max(1,Math.ceil(max/perHeart))},(_,i)=>{
