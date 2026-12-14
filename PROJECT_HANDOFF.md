@@ -12,6 +12,10 @@
 **Live Pages:** https://superior-mi-labs.github.io/Interactive-Tabletop/  
 **Current status:** v0.65.0 is published; the separate Hex World Lab is available from the Pages source. The existing game/dice UI is unchanged by the Hex World work. The corrected Pages pipeline builds once and deploys independently.
 
+### Desktop integration boundary — 2026-12-14
+
+v0.66.0 exact main `2f3153272c1a36e1f3161224910a5e16c16da14f` Pages workflow 49064454274 succeeded; independent operator review of gameplay feel remains separate. Hub Atlas integration has established an opaque credentialless application workspace; this is not compatible with the existing IndexedDB character vault. The reviewed next candidate is a **public, disposable practice demo** using the existing fictional starter and single rules/physics pipeline, not direct embedding of private Tabletop or a second app. See [Architecture: Superior MI Desktop integration](ARCHITECTURE.md#superior-mi-desktop-integration--public-demo-boundary-proposed) for owner scope, explicit session-only behavior, no private storage/import/export, and release gates. No code, version, dependencies, deployment or private state changes in this planning checkpoint. Implementation and exact qualification remain open; Hub embedding is gated on owner publication and Atlas hosted acceptance.
+
 ### Qualification workflow maintenance (2026-11-27)
 
 November audit: 113 failures across 214 workflow runs, 101 on development branches. Sampled failures include ambiguous browser selectors, JavaScript null/type errors, timing and physics assertions, and separate Pages artifact errors. Preserve the single full qualification gate; use its explicit `--fast` mode for local non-browser iterations and `TABLETOP_CHROMIUM=managed bash tools/qualify.sh --full` before a batched push. CI cancels superseded runs only for the same pull request. Desktop packages contain runtime tests, not repository-only maintenance tests. No gameplay or version change is intended; CI qualification of this maintenance batch remains required.
