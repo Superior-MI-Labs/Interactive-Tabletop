@@ -11,6 +11,7 @@ Local-first early-alpha D&D tabletop (browser/Python desktop, PDF import, physic
 
 
 ## Task routes
+- Fast checks: `bash tools/qualify.sh --fast`; full managed Chromium gate: `TABLETOP_CHROMIUM=managed bash tools/qualify.sh --full`. Fast mode never qualifies publication.
 - Gameplay: selected [architecture](ARCHITECTURE.md), [rules contract](RULESET_AUTOMATION_CONTRACT.md) and [effect audit](DND_EFFECT_CAPABILITY_AUDIT.md) sections. Preserve 2014/2024 boundaries, legacy vaults, Auto/Guided/Manual, character-owned dice and DM confirmation. Preparation/cancel does not spend; committed costs are not silently refunded.
 - Qualify prerequisites, identity, event timing, costs, cancel/undo/rollback and positive/negative tests (stale/duplicate evidence, wrong actor/target, insufficiency, turn undo, switching, malformed legacy records, pointer behavior as relevant). Challenge unsupported rules; never infer mechanics from prose.
 - Extend existing owner; characterize behavior first. Changelog is history. For applicable verification, release and browser/package work use the [qualification reference](AGENT-QUALIFICATION.md), including full gate and publication separation. No private PDFs/saves or generated output edits; no unneeded dependencies. Commit/push only when authorized, with full qualification or documented CI-only limitation; never bypass release qualification, force-push or claim unverified outcomes.
