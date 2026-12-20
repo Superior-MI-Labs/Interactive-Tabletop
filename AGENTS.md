@@ -37,3 +37,7 @@ python3 tools/build_site.py
 - Iterate locally with `bash tools/qualify.sh --fast` and targeted browser smoke tests. Fast mode is not a release gate; run the full managed Chromium gate on the finished batch before pushing. Commit/push **only when authorized**; inspect and preserve other agents' changes, never force-push. Batch related files into a cohesive commit and push once per qualified candidate. When local execution is unavailable, disclose the limitation and submit one reviewed candidate to CI, not a stream of per-file commits. Report exact verification performed; **GitHub push, CI qualification and Pages deployment are separate states**. Do not claim success until each is verified.
 
 **Keep this file short and version-neutral.** Architecture and rules detail belong in their respective contracts, release history in `CHANGELOG.md`, and current work in `PROJECT_HANDOFF.md`. Do not append a new AGENTS section for every patch.
+
+## Shared coding practice
+
+For coding and documentation maintenance, use the [Superior MI agent-assisted engineering standard](https://github.com/Superior-MI-Labs/.github/blob/main/docs/architecture/AGENT-CODING.md). Keep this repository's existing owner, verification and release gates; use focused context, reproducible acceptance evidence and exact-revision review.
